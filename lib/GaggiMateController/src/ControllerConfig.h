@@ -170,7 +170,7 @@ const ControllerConfig GB_V_1 = {.name = "GaggiBro V1",
                                  .pumpPin = 9,
                                  .pumpSensePin = 47, // Original is 21
                                  .pumpOn = 1,
-                                 .valvePin = 10,
+                                 .valvePin = 10, // Original is 10
                                  .valveOn = 1,
                                  .pressureScl = 41,
                                  .pressureSda = 42,
@@ -190,9 +190,9 @@ const ControllerConfig GB_V_1 = {.name = "GaggiBro V1",
                                  .ext4Pin = 12,
                                  .ext5Pin = 13,
                                  .capabilites = {
-                                     .dimming = false, // Missing phase detection for now
+                                     .dimming = true,  // Missing phase detection for now
                                      .pressure = true, // false
-                                     .ssrPump = true,  // true
+                                     .ssrPump = false, // true
                                      .ledControls = false,
                                      .tof = false,
                                  },

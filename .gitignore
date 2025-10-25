@@ -22,3 +22,4 @@ sim_data/
 out/
 
 web/store
+.cache
