@@ -472,7 +472,7 @@ void GaggiMateController::registerBoardConfig(ControllerConfig config) { configs
 
 void GaggiMateController::detectBoard() {
     constexpr int MAX_DETECT_RETRIES = 3;
-    _config = GB_V_1;
+    _config = GB_V_2;
     ESP_LOGI(LOG_TAG, "Using Board: %s", _config.name.c_str());
     return;
 
