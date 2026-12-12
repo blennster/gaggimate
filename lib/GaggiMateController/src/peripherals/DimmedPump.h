@@ -1,6 +1,6 @@
 #ifndef DIMMEDPUMP_H
 #define DIMMEDPUMP_H
-#include "PSM.h"
+#include "PumpPsm.h"
 #include "PressureController/PressureController.h"
 #include "PressureSensor.h"
 #include "Pump.h"
@@ -43,9 +43,7 @@ class DimmedPump : public Pump {
     void setMinPower(float minPower);
 
   private:
-    uint8_t _ssr_pin;
-    uint8_t _sense_pin;
-    PSM _psm;
+    PumpPsm _psm;
     PressureSensor *_pressureSensor;
     const PressureControlRate _controlRate;
     PressureController _pressureController;
@@ -62,7 +60,6 @@ class DimmedPump : public Pump {
     float _lastPressure = 0.0f;
     float _pumpedWater = 0.0f;
     int _valveStatus = 0;
-    int _cps = MAX_FREQ;
     bool _binaryMode = false;
     float _minPower = 0.0f;
 
@@ -70,7 +67,6 @@ class DimmedPump : public Pump {
 
     static constexpr float BASE_FLOW_RATE = 0.25f;
     static constexpr float MAX_PRESSURE = 15.0f;
-    static constexpr float MAX_FREQ = 60.0f;
 
     void updatePower(bool freshPressure, float sampleTime, float elapsed);
     int64_t _lastUpdateUs = 0;

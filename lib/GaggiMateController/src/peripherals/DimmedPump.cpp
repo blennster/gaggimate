@@ -4,20 +4,12 @@
 #include <GaggiMateController.h>
 
 DimmedPump::DimmedPump(uint8_t ssr_pin, uint8_t sense_pin, PressureSensor *pressure_sensor, PressureControlRate controlRate)
-    : _ssr_pin(ssr_pin), _sense_pin(sense_pin), _psm(_sense_pin, _ssr_pin, 100, RISING, 1, 4), _pressureSensor(pressure_sensor),
+    : _psm(sense_pin, ssr_pin), _pressureSensor(pressure_sensor),
       _controlRate(controlRate), _pressureController(pressureControlPeriodS(controlRate), &_ctrlPressure, &_ctrlFlow,
-                                                     &_currentPressure, &_controllerPower, &_valveStatus) {
-    _psm.set(0);
-}
+                                                     &_currentPressure, &_controllerPower, &_valveStatus) {}
 
 void DimmedPump::setup() {
-    _cps = _psm.cps();
-    ESP_LOGI("DimmedPump", "Detected ZC frequency: %dHz", _cps);
-    if (_cps > 70) {
-        _cps = _cps / 2;
-        _psm.setDivider(2);
-        ESP_LOGI("DimmedPump", "Detected 2 signals per wave, dividing down to %dHz", _cps);
-    }
+    _psm.begin();
     xTaskCreate(loopTask, "DimmedPump::loop", configMINIMAL_STACK_SIZE * 4, this, 1, &taskHandle);
 }
 
